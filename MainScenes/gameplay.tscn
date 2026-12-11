@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://ddlk6rgjax2lp" path="res://Scripts/UI/MissionBrief.gd" id="11_brief"]
 [ext_resource type="PackedScene" path="res://Scenes/MissionIntro.tscn" id="12_intro"]
 [ext_resource type="Script" uid="uid://b05on7om32voo" path="res://Scripts/UI/SpeedIndicator.gd" id="13_speed"]
-[ext_resource type="Script" path="res://Scripts/UI/GoalArrow.gd" id="14_arrow"]
+[ext_resource type="Script" uid="uid://bpiqsguabej6" path="res://Scripts/UI/GoalArrow.gd" id="14_arrow"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
 content_margin_left = 14.0
@@ -54,10 +54,10 @@ script = ExtResource("8_host")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1640067989]
 z_index = -100
-offset_left = -2910.0
-offset_top = -4600.0
-offset_right = 5090.0
-offset_bottom = 4590.0
+offset_left = -2931.0
+offset_top = -4679.0
+offset_right = 5069.0
+offset_bottom = 4511.0
 mouse_filter = 2
 color = Color(0.0392157, 0.047059, 0.0901961, 1)
 
@@ -69,7 +69,8 @@ script = ExtResource("10_cam")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=383176354]
 
-[node name="GoalArrow" type="Control" parent="HUD"]
+[node name="GoalArrow" type="Control" parent="HUD" unique_id=327899927]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -148,7 +149,7 @@ S   zpět
 A D otáčení
 Q E strany"
 
-[node name="RestartButton" type="Button" parent="HUD"]
+[node name="RestartButton" type="Button" parent="HUD" unique_id=506858730]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

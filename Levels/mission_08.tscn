@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/MissionSpawn.gd" id="1_spawn"]
+[ext_resource type="Script" path="res://Scripts/Entities/Planet.gd" id="2_planet"]
+[ext_resource type="Script" path="res://Scripts/Game/MissionGoal.gd" id="3_goal"]
+[ext_resource type="Script" path="res://Scripts/Game/MissionCard.gd" id="4_card"]
+[ext_resource type="Script" path="res://Scripts/Visuals/IntegratorPaths.gd" id="5_paths"]
+
+[node name="MissionSrovnani" type="Node2D"]
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(220, 0)
+script = ExtResource("1_spawn")
+initial_velocity = Vector2(0, -190)
+
+[node name="Planet" type="Node2D" parent="."]
+script = ExtResource("2_planet")
+body_mass = 8000.0
+surface_radius = 52.0
+lethal_on_contact = true
+planet_color = Color(0.55, 0.58, 0.64, 1)
+
+[node name="Goal" type="Node2D" parent="."]
+position = Vector2(820, 360)
+script = ExtResource("3_goal")
+radius = 64.0
+
+[node name="MissionCard" type="Node" parent="."]
+script = ExtResource("4_card")
+mission_title = "Srovnání"
+mission_text = "Pusť motor a podívej se, která čára se od kruhu odlepí."
+camera_zoom = 0.4
+lesson_text = "Ta úroveň zobrazuje rozdíl v přesnosti jednotlivých numerických metod výpočtu dráhy letu. 
+
+Pro změnu dráhy stačí lehce přidat rychlost"
+
+[node name="IntegratorPaths" type="Node2D" parent="."]
+script = ExtResource("5_paths")

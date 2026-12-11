@@ -22,9 +22,10 @@ const LEVELS: Array[Dictionary] = [
 	{"title": "5 Únik", "scene": "res://Levels/mission_05.tscn"},
 	{"title": "6 Průlet", "scene": "res://Levels/mission_06.tscn"},
 	{"title": "7 Přestup", "scene": "res://Levels/mission_07.tscn"},
-	{"title": "8 Let", "scene": "res://Levels/level_01.tscn"},
-	{"title": "9 Let", "scene": "res://Levels/level_02.tscn"},
-	{"title": "10 Let", "scene": "res://Levels/level_03.tscn"},
+	{"title": "8 Srovnání", "scene": "res://Levels/mission_08.tscn"},
+	{"title": "9 Let", "scene": "res://Levels/level_01.tscn"},
+	{"title": "10 Let", "scene": "res://Levels/level_02.tscn"},
+	{"title": "11 Let", "scene": "res://Levels/level_03.tscn"},
 ]
 
 ## Právě hraný level (0 = první).
@@ -126,8 +127,11 @@ func _load() -> void:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) != OK:
 		return
-	# Nový klíč, protože pořadí misí se změnilo a starý seznam by odemkl špatná kola.
-	var raw: Variant = config.get_value("progress", "completed_v2", [])
+	# v3 vkládá misi Srovnání před volné lety. Starší seznam se přenese
+	# a na její místo se vloží „nesplněno", ať se neodškrtne kolo, které hráč nejel.
+	var raw: Variant = config.get_value("progress", "completed_v3", null)
+	if raw == null:
+		raw = _migrate_v2(config)
 	if typeof(raw) != TYPE_ARRAY:
 		return
 	var saved: Array = raw
@@ -135,10 +139,22 @@ func _load() -> void:
 		_completed[index] = bool(saved[index])
 
 
+## Ze seznamu před misí Srovnání udělá seznam o jeden delší.
+## Stará volná kola zůstanou na svých místech, nové kolo je nesplněné.
+func _migrate_v2(config: ConfigFile) -> Array:
+	var raw: Variant = config.get_value("progress", "completed_v2", [])
+	var saved: Array = []
+	if typeof(raw) == TYPE_ARRAY:
+		saved = (raw as Array).duplicate()
+	if saved.size() > 7:
+		saved.insert(7, false)
+	return saved
+
+
 func _save() -> void:
 	var config := ConfigFile.new()
 	var flags: Array[int] = []
 	for done in _completed:
 		flags.append(1 if done else 0)
-	config.set_value("progress", "completed_v2", flags)
+	config.set_value("progress", "completed_v3", flags)
 	config.save(SAVE_PATH)
